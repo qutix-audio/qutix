@@ -95,3 +95,42 @@ impl From<cpal::Error> for BackendError {
         Self::Audio(error.to_string())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn stats_count_each_kind_separately() {
+        let stats = StreamStats::default();
+        stats.add_block();
+        stats.add_block();
+        stats.add_underrun();
+        stats.add_overrun();
+        stats.add_overrun();
+        stats.add_overrun();
+        assert_eq!(
+            (stats.blocks(), stats.underruns(), stats.overruns()),
+            (2, 1, 3)
+        );
+    }
+
+    #[test]
+    fn errors_explain_what_happened() {
+        let cases = [
+            (BackendError::DeviceNotFound("USB".into()), "USB"),
+            (
+                BackendError::SampleRateMismatch {
+                    output: 48_000,
+                    detail: "nope".into(),
+                },
+                "48000 Hz",
+            ),
+            (BackendError::UnsupportedFormat("u8".into()), "u8"),
+            (BackendError::Audio("busy".into()), "busy"),
+        ];
+        for (error, expected) in cases {
+            assert!(error.to_string().contains(expected), "{error}");
+        }
+    }
+}

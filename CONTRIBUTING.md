@@ -19,7 +19,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Continuous integration runs the same on Linux x86_64, Linux ARM64 and Windows. It also checks that dependencies have GPL-compatible licenses and no known vulnerabilities (`cargo deny check`, configured in `deny.toml`), and that line coverage does not fall below the minimum in `.github/coverage-min.txt`.
+Continuous integration runs the same on Linux x86_64, Linux ARM64 and Windows. It also checks that dependencies have GPL-compatible licenses and no known vulnerabilities (`cargo deny check`, configured in `deny.toml`), and that line coverage does not fall below the minimum in `.github/coverage-min.txt`. Code that can only run against a real audio interface is left out of that measurement (the list is in `.github/coverage-ignore.txt` and must stay short) and is tested on the Pi; logic that can be separated from the hardware goes in its own files, with tests.
 
 ## Audio tests
 
