@@ -1,15 +1,17 @@
-# Cómo contribuir a Qutix
+# Contributing to Qutix
 
-Gracias por el interés. El proyecto está en una etapa temprana, así que antes de un cambio grande conviene abrir un issue para conversarlo.
+**English** | [Español](CONTRIBUTING.es.md)
 
-## Principios
+Thanks for your interest. The project is at an early stage, so before a large change it is best to open an issue to discuss it.
 
-Las decisiones se toman según los principios de [docs/vision-y-arquitectura.md](docs/vision-y-arquitectura.md). Los dos más importantes al escribir código:
+## Principles
 
-1. **El audio nunca se corta.** Lo que corre en el hilo de audio (`Module::process`, `Module::set_param`) no reserva memoria, no toma locks y no hace entrada/salida.
-2. **Modular por contrato.** Un módulo no importa a otro: se comunican solo a través de `qutix-core`.
+Decisions follow the principles in [docs/en/vision.md](docs/en/vision.md). The two most important when writing code:
 
-## Antes de abrir un pull request
+1. **Audio never drops out.** Whatever runs on the audio thread (`Module::process`, `Module::set_param`) does not allocate memory, does not take locks and does no I/O.
+2. **Modular by contract.** A module never imports another one: they communicate only through `qutix-core`.
+
+## Before opening a pull request
 
 ```sh
 cargo fmt --all
@@ -17,15 +19,16 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-La integración continua corre lo mismo en Linux x86_64, Linux ARM64 y Windows.
+Continuous integration runs the same on Linux x86_64, Linux ARM64 and Windows.
 
-## Convenciones
+## Conventions
 
-- Nombres de tipos, funciones y variables en inglés; comentarios y documentación en español.
-- Cada elemento público lleva documentación (`missing_docs` está activo).
-- Cada archivo fuente empieza con `// SPDX-License-Identifier: GPL-3.0-or-later`.
-- Mensajes de commit cortos y en imperativo: "Agrega efecto de delay", "Corrige latencia en la Pi".
+- Code in English: names of types, functions and variables, comments and Rust documentation (`///`).
+- Project documentation in Spanish **and** English: every file in `docs/en/` has a counterpart with the same path in `docs/es/`, and so do `README` and `CONTRIBUTING`. A PR that changes a document updates both languages; CI checks it.
+- Every public item is documented (`missing_docs` is enabled).
+- Every source file starts with `// SPDX-License-Identifier: GPL-3.0-or-later`.
+- Short commit messages in the imperative mood: "Add delay effect", "Fix latency on the Pi".
 
-## Licencia
+## License
 
-Al contribuir aceptás que tu aporte se publique bajo [GPL-3.0-or-later](LICENSE).
+By contributing you agree that your contribution is published under [GPL-3.0-or-later](LICENSE).

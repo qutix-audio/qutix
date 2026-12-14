@@ -34,3 +34,11 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Tests
         run: cargo test --workspace
+
+  docs:
+    name: Docs (es/en)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Documentación bilingüe
+        run: bash scripts/check-docs-i18n.sh

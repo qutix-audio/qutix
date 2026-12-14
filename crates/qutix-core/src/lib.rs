@@ -11,7 +11,7 @@
 //! - [`module`]: el contrato que implementa cada módulo.
 //! - [`music`]: conceptos musicales básicos (tempo, compás).
 //!
-//! Ver `docs/vision-y-arquitectura.md` para el diseño completo.
+//! Ver `docs/es/vision.md` para el diseño completo.
 
 pub mod address;
 pub mod module;
