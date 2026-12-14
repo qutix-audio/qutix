@@ -19,7 +19,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Continuous integration runs the same on Linux x86_64, Linux ARM64 and Windows.
+Continuous integration runs the same on Linux x86_64, Linux ARM64 and Windows. It also checks that dependencies have GPL-compatible licenses and no known vulnerabilities (`cargo deny check`, configured in `deny.toml`), and that line coverage does not fall below the minimum in `.github/coverage-min.txt`.
 
 ## Audio tests
 

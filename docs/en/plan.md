@@ -12,11 +12,11 @@ Qutix reaches version 1.0 in five phases. Each phase closes with a published ver
 
 **Next steps:**
 
-1. `quality.yml` with `cargo-deny` and coverage (task T5).
-2. Real audio backend with cpal and null backend (task 0.2).
-3. Audio thread with non-blocking queues (task 0.3).
+1. Real audio backend with cpal and null backend (task 0.2).
+2. Audio thread with non-blocking queues (task 0.3).
+3. Effect chain with bypass and basic effects (tasks 0.4 and 0.5).
 
-Already done: protection for `main` (T1), offline rendering (T2), reference audio tests (T3), the allocation detector (T4) and the migration of `qutix-core` and `qutix-fx` to the contract in [design/core.md](design/core.md).
+Already done: protection for `main` (T1), offline rendering (T2), reference audio tests (T3), the allocation detector (T4), the license and coverage checks (T5) and the migration of `qutix-core` and `qutix-fx` to the contract in [design/core.md](design/core.md).
 
 ## The plan at a glance
 
@@ -70,7 +70,7 @@ The Pi runner never runs PRs from forks: on a public repo, that would let someon
 
 - `main` is protected: no direct pushes, everything comes in through a PR with `ci.yml` and `quality.yml` green.
 - Every bug fix comes with the test that reproduces it.
-- A PR cannot lower the coverage of `main`.
+- Line coverage cannot fall below the minimum in `.github/coverage-min.txt` (85% to start, with 88.4% measured). The minimum only goes up: when coverage improves steadily, it is raised in the same PR.
 - Reference audio is only regenerated with an explicit command, and the change is reviewed by listening to before and after.
 
 ### Stage T tasks
@@ -81,7 +81,7 @@ The Pi runner never runs PRs from forks: on a public repo, that would let someon
 | T2 | Fake and offline audio backend, to process without an audio interface | 0 (offline done; null comes with 0.2) |
 | T3 | Reference audio tests and a command to regenerate them | 0 (done) |
 | T4 | Allocation detector on the audio thread | 0 (done) |
-| T5 | `quality.yml` with `cargo-deny` and coverage | 0 |
+| T5 | `quality.yml` with `cargo-deny` and coverage | 0 (done) |
 | T6 | Core integration tests through the API | 0 |
 | T7 | UI tests with Vitest and Playwright | 0 |
 | T8 | `release.yml` to publish v0.1 | 0 |
