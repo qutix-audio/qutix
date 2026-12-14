@@ -2,21 +2,29 @@
 
 //! # qutix-core
 //!
-//! Núcleo de Qutix: los tipos y contratos que comparten todos los módulos.
+//! The Qutix core: the types and contracts shared by every module.
 //!
-//! Los módulos (`qutix-fx`, `qutix-studio`, `qutix-ai`, `qutix-deck`) nunca se
-//! importan entre sí. Se comunican solo a través de lo que define este crate:
+//! Modules (`qutix-fx`, `qutix-studio`, `qutix-ai`, `qutix-deck`) never import
+//! each other. They communicate only through what this crate defines:
 //!
-//! - [`address`]: direcciones de parámetros, como `fx/guitarra/delay/mix`.
-//! - [`module`]: el contrato que implementa cada módulo.
-//! - [`music`]: conceptos musicales básicos (tempo, compás).
+//! - [`address`]: parameter addresses, such as `fx/guitar/delay/mix`.
+//! - [`param`]: parameter descriptions, identifiers and changes.
+//! - [`module`]: the contract every module implements, split into a control
+//!   side ([`Module`]) and an audio side ([`Processor`]).
+//! - [`dsp`]: small real-time helpers, such as parameter smoothing.
+//! - [`music`]: basic musical concepts (tempo, time signature).
 //!
-//! Ver `docs/es/vision.md` para el diseño completo.
+//! The full design is in `docs/en/design/core.md` (`docs/es/design/core.md`
+//! in Spanish).
 
 pub mod address;
+pub mod dsp;
 pub mod module;
 pub mod music;
+pub mod param;
 
 pub use address::{AddressError, ParamAddress};
-pub use module::{AudioConfig, Module, ModuleInfo, ParamSpec, ProcessContext};
+pub use dsp::SmoothedParam;
+pub use module::{AudioConfig, Module, ModuleInfo, ProcessContext, Processor};
 pub use music::{Tempo, TimeSignature};
+pub use param::{Curve, ParamChange, ParamId, ParamKind, ParamSpec};

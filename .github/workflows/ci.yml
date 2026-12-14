@@ -34,6 +34,11 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Tests
         run: cargo test --workspace
+      - name: Documentación
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
 
   docs:
     name: Docs (es/en)

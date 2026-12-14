@@ -2,18 +2,18 @@
 
 //! # qutix-studio
 //!
-//! Producción musical basada en pistas y clips sobre una línea de tiempo:
-//! tempo, compás y metrónomo; grabación de la señal limpia con efectos
-//! aplicados aparte (re-amping); edición no destructiva; pistas MIDI con
-//! instrumentos virtuales; exportación de temas a la biblioteca.
+//! Music production based on tracks and clips on a timeline: tempo, time
+//! signature and metronome; recording of the clean signal with effects applied
+//! separately (re-amping); non-destructive editing; MIDI tracks with virtual
+//! instruments; export of tracks to the library.
 //!
-//! **Estado:** esqueleto. Se implementa en la fase 1.
+//! **Status:** skeleton. Implemented in phase 1.
 
 use qutix_core::ModuleInfo;
 
-/// Descripción del módulo Studio.
+/// Description of the Studio module.
 pub const INFO: ModuleInfo = ModuleInfo {
     id: "studio",
     name: "Studio",
-    description: "Producción musical con pistas y clips",
+    description: "Music production with tracks and clips",
 };

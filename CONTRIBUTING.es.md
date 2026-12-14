@@ -21,6 +21,11 @@ cargo test --workspace
 
 La integración continua corre lo mismo en Linux x86_64, Linux ARM64 y Windows.
 
+## Tests de audio
+
+- **Audio de referencia:** los tests de `crates/*/tests/reference.rs` procesan una señal fija y la comparan con un WAV guardado en `tests/reference/`. Si un cambio en el sonido es intencional, regenerá las referencias con `QUTIX_BLESS=1 cargo test` (en PowerShell: `$env:QUTIX_BLESS=1; cargo test`), escuchá el antes y el después y subí los archivos nuevos en el mismo PR.
+- **Tiempo real:** los tests de `crates/*/tests/realtime.rs` fallan si un procesador reserva memoria en el hilo de audio. Cada efecto nuevo suma un caso ahí y al menos una referencia de audio.
+
 ## Convenciones
 
 - Código en inglés: nombres de tipos, funciones y variables, comentarios y documentación de Rust (`///`).

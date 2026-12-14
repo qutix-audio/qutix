@@ -112,7 +112,7 @@ pub trait Processor: Send {
 }
 ```
 
-A module such as `fx` can create many processors: one for each effect in each chain. What used to be `Gain` becomes a `Processor` created by the `fx` module.
+`save_state` and `load_state` are added in phase 1, when the project model exists; phase 0 saves no state. A module such as `fx` can create many processors: one for each effect in each chain. What used to be `Gain` becomes a `Processor` created by the `fx` module.
 
 ### Process context
 
@@ -137,13 +137,13 @@ pub struct ParamChange {
 }
 ```
 
-Changes arrive with their position inside the block, so a processor can apply them at the exact sample. For phase 0 it is enough to apply them at the start of the block and smooth; the position stays in the contract so it does not have to change when precision is needed (for example, in the Studio's sequencer).
+`transport` and `events` join the context when something uses them (transport in phase 1, events with the API in 0.7). Changes arrive with their position inside the block, so a processor can apply them at the exact sample. For phase 0 it is enough to apply them at the start of the block and smooth; the position stays in the contract so it does not have to change when precision is needed (for example, in the Studio's sequencer).
 
 ## Parameters
 
 ### Addresses and identifiers
 
-Towards the outside, each parameter has its text address (`fx/guitarra/delay/mix`), as already implemented in `ParamAddress`. Inside the audio, each parameter has a `ParamId(u32)` assigned on registration. The control thread translates address to identifier; the audio only sees numbers.
+Towards the outside, each parameter has its text address (`fx/guitarra/delay/mix`), as already implemented in `ParamAddress`. Inside the audio, each parameter is identified by a `ParamId(u32)`: its position in its module's `params()` list. The engine knows which processor each change goes to, so a processor only sees its own identifiers. The control thread translates the address into processor and identifier; the audio only sees numbers.
 
 This fixes a problem in the current draft: `set_param(&ParamAddress, f32)` compares text on the audio thread.
 
@@ -177,7 +177,7 @@ Physical controls and mappings work with normalized values from 0 to 1 (a MIDI k
 
 ### Smoothing
 
-An abrupt change in a continuous parameter produces an audible click. Continuous parameters are smoothed with a linear ramp of 20 ms by default, configurable per parameter. `qutix-engine` provides a `SmoothedParam` type so each processor does not reimplement the ramp. `Toggle` parameters use a short fade instead of a hard cut.
+An abrupt change in a continuous parameter produces an audible click. Continuous parameters are smoothed with a linear ramp of 20 ms by default, configurable per parameter. `qutix-core` provides a `SmoothedParam` type (in `qutix_core::dsp`) so each processor does not reimplement the ramp. `Toggle` parameters use a short fade instead of a hard cut.
 
 ## Audio graph
 
@@ -296,14 +296,16 @@ sequenceDiagram
 | API | `qutixd` with the null backend and a test client that goes through every request | T6 |
 | Shared types | The generated TypeScript types match the Rust ones | 0.7 |
 
-## Changes to the current code
+## Implementation status
 
-Starting with task 0.2:
-
-1. `qutix-core`: split `Module` and `Processor`; add `ParamId`, `ParamKind`, `Curve`, `ParamChange` and the new `ProcessContext`.
-2. `qutix-fx`: `Gain` becomes a processor created by the `fx` module, with its smoothed parameter.
-3. New `qutix-engine` crate: audio thread, queues, `SmoothedParam`, graph and backends (task 0.2 onwards).
-4. `qutix-daemon`: API server (task 0.7).
+| Piece | Status |
+| --- | --- |
+| `qutix-core`: `Module`, `Processor`, `ParamId`, `ParamKind`, `Curve`, `ParamChange`, `ProcessContext`, `SmoothedParam` | Done |
+| `qutix-fx`: `Gain` as module and processor, with its smoothed parameter | Done |
+| `qutix-engine`: allocation-free processor chain and offline rendering | Done |
+| `qutix-engine`: audio thread, queues, real backend and null backend | Tasks 0.2 and 0.3 |
+| `qutix-engine`: general graph and structural changes with crossfade | Task 0.4 and phase 1 |
+| `qutix-daemon`: API server | Task 0.7 |
 
 ## Approved values
 

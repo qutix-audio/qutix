@@ -19,4 +19,5 @@ Thumbs.db
 *.wav
 *.flac
 *.mp3
-!tests/fixtures/**
+!**/tests/fixtures/**
+!**/tests/reference/*.wav

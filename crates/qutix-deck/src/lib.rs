@@ -2,17 +2,17 @@
 
 //! # qutix-deck
 //!
-//! Interfaz de DJ de hasta 4 decks: análisis de tempo y tonalidad,
-//! sincronización, cue points, loops, efectos por deck y crossfader. El audio
-//! se lee desde disco con buffer, sin cargar temas enteros en memoria.
+//! DJ interface with up to 4 decks: tempo and key analysis, sync, cue points,
+//! loops, per-deck effects and crossfader. Audio is streamed from disk with a
+//! buffer, without loading whole tracks into memory.
 //!
-//! **Estado:** esqueleto. Se implementa en la fase 3.
+//! **Status:** skeleton. Implemented in phase 3.
 
 use qutix_core::ModuleInfo;
 
-/// Descripción del módulo de decks.
+/// Description of the decks module.
 pub const INFO: ModuleInfo = ModuleInfo {
     id: "deck",
-    name: "Decks DJ",
-    description: "Mezcla de hasta 4 temas sincronizados",
+    name: "DJ decks",
+    description: "Mix up to 4 synced tracks",
 };

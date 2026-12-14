@@ -1,12 +1,15 @@
 [package]
 name = "qutix-core"
-description = "Núcleo de Qutix: tipos y contratos compartidos por todos los módulos"
+description = "Qutix core: types and contracts shared by every module"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
 
 [lints]
 workspace = true

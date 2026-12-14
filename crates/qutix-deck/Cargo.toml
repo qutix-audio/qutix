@@ -1,6 +1,6 @@
 [package]
 name = "qutix-deck"
-description = "Qutix: interfaz de DJ de hasta 4 decks"
+description = "Qutix: DJ interface with up to 4 decks"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

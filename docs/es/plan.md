@@ -6,15 +6,17 @@
 
 ## Cómo seguimos ahora
 
-El esqueleto está en `qutix-audio/qutix`, el primer CI quedó verde en las tres plataformas y el diseño del núcleo (tarea 0.1) está aprobado. Lo siguiente es la red de tests de audio y la migración del código al contrato nuevo.
+El esqueleto está en `qutix-audio/qutix`, el diseño del núcleo (tarea 0.1) está aprobado y la base de tests de audio ya corre en CI. Lo siguiente es el audio en tiempo real.
 
 Qutix llega a la versión 1.0 en cinco fases. Cada fase cierra con una versión publicada (v0.1 a v0.5) y su criterio de terminado probado en la Pi. Los tests automáticos no son una fase aparte al final: son la **Etapa T**, que arranca primero y acompaña todo el proyecto.
 
 **Próximos pasos:**
 
-1. Activar la protección de la rama `main` (tarea T1).
-2. Armar la infraestructura de tests de audio: backend offline, tests de audio de referencia y detector de reservas de memoria en el hilo de audio (tareas T2 a T4).
-3. Migrar `qutix-core` y `qutix-fx` al contrato aprobado en [design/core.md](design/core.md).
+1. `quality.yml` con `cargo-deny` y cobertura (tarea T5).
+2. Backend de audio real con cpal y backend nulo (tarea 0.2).
+3. Hilo de audio con colas sin bloqueo (tarea 0.3).
+
+Ya están hechos: la protección de `main` (T1), el render offline (T2), los tests de audio de referencia (T3), el detector de reservas de memoria (T4) y la migración de `qutix-core` y `qutix-fx` al contrato de [design/core.md](design/core.md).
 
 ## El plan de un vistazo
 
@@ -75,10 +77,10 @@ El runner de la Pi nunca ejecuta PRs de forks: en un repo público, eso permitir
 
 | # | Tarea | Fase |
 | --- | --- | --- |
-| T1 | CI verde en las tres plataformas y protección de `main` | 0 |
-| T2 | Backend de audio falso y offline, para procesar sin placa | 0 |
-| T3 | Tests de audio de referencia y comando para regenerarlas | 0 |
-| T4 | Detector de reservas de memoria en el hilo de audio | 0 |
+| T1 | CI verde en las tres plataformas y protección de `main` | 0 (hecha) |
+| T2 | Backend de audio falso y offline, para procesar sin placa | 0 (offline hecho; el nulo llega con 0.2) |
+| T3 | Tests de audio de referencia y comando para regenerarlas | 0 (hecha) |
+| T4 | Detector de reservas de memoria en el hilo de audio | 0 (hecha) |
 | T5 | `quality.yml` con `cargo-deny` y cobertura | 0 |
 | T6 | Tests de integración del núcleo por API | 0 |
 | T7 | Tests de UI con Vitest y Playwright | 0 |

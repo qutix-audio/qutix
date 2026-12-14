@@ -6,15 +6,17 @@ Last updated: 2026-12-14
 
 ## Where we go from here
 
-The skeleton is in `qutix-audio/qutix`, the first CI run passed on all three platforms and the core design (task 0.1) is approved. Next come the audio testing infrastructure and the migration of the code to the new contract.
+The skeleton is in `qutix-audio/qutix`, the core design (task 0.1) is approved and the audio testing foundation already runs in CI. Next comes real-time audio.
 
 Qutix reaches version 1.0 in five phases. Each phase closes with a published version (v0.1 to v0.5) and its definition of done verified on the Pi. Automated tests are not a separate phase at the end: they are **Stage T**, which starts first and runs alongside the whole project.
 
 **Next steps:**
 
-1. Turn on protection for the `main` branch (task T1).
-2. Build the audio testing infrastructure: offline backend, reference audio tests and an allocation detector on the audio thread (tasks T2 to T4).
-3. Migrate `qutix-core` and `qutix-fx` to the contract approved in [design/core.md](design/core.md).
+1. `quality.yml` with `cargo-deny` and coverage (task T5).
+2. Real audio backend with cpal and null backend (task 0.2).
+3. Audio thread with non-blocking queues (task 0.3).
+
+Already done: protection for `main` (T1), offline rendering (T2), reference audio tests (T3), the allocation detector (T4) and the migration of `qutix-core` and `qutix-fx` to the contract in [design/core.md](design/core.md).
 
 ## The plan at a glance
 
@@ -75,10 +77,10 @@ The Pi runner never runs PRs from forks: on a public repo, that would let someon
 
 | # | Task | Phase |
 | --- | --- | --- |
-| T1 | Green CI on the three platforms and protection for `main` | 0 |
-| T2 | Fake and offline audio backend, to process without an audio interface | 0 |
-| T3 | Reference audio tests and a command to regenerate them | 0 |
-| T4 | Allocation detector on the audio thread | 0 |
+| T1 | Green CI on the three platforms and protection for `main` | 0 (done) |
+| T2 | Fake and offline audio backend, to process without an audio interface | 0 (offline done; null comes with 0.2) |
+| T3 | Reference audio tests and a command to regenerate them | 0 (done) |
+| T4 | Allocation detector on the audio thread | 0 (done) |
 | T5 | `quality.yml` with `cargo-deny` and coverage | 0 |
 | T6 | Core integration tests through the API | 0 |
 | T7 | UI tests with Vitest and Playwright | 0 |

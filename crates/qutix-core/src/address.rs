@@ -1,44 +1,44 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Direcciones de parámetros.
+//! Parameter addresses.
 //!
-//! Cada parámetro que expone un módulo tiene una dirección estable formada por
-//! segmentos separados por `/`. El primer segmento es el módulo; el último, el
-//! parámetro. Ejemplos: `fx/guitarra/delay/mix`, `deck/1/play`,
+//! Every parameter a module exposes has a stable address made of segments
+//! separated by `/`. The first segment is the module; the last one, the
+//! parameter. Examples: `fx/guitar/delay/mix`, `deck/1/play`,
 //! `studio/transport/tempo`.
 //!
-//! Reglas:
-//! - Al menos dos segmentos (módulo y parámetro).
-//! - Ningún segmento vacío.
-//! - Solo letras minúsculas ASCII, dígitos, `_` y `-`.
+//! Rules:
+//! - At least two segments (module and parameter).
+//! - No empty segment.
+//! - Only lowercase ASCII letters, digits, `_` and `-`.
 //!
-//! Las reglas son estrictas a propósito: las direcciones aparecen en mappings
-//! escritos a mano y conviene que un error de tipeo falle al cargar, no en vivo.
+//! The rules are strict on purpose: addresses appear in hand-written mappings,
+//! and a typo should fail when the mapping loads, not during a live set.
 
 use std::fmt;
 use std::str::FromStr;
 
-/// Dirección validada de un parámetro.
+/// A validated parameter address.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ParamAddress(String);
 
-/// Motivo por el que un texto no es una dirección válida.
+/// Why a piece of text is not a valid address.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AddressError {
-    /// El texto está vacío.
+    /// The text is empty.
     Empty,
-    /// Hay un solo segmento; falta el módulo o el parámetro.
+    /// There is a single segment; the module or the parameter is missing.
     TooFewSegments,
-    /// Hay un segmento vacío, por ejemplo en `fx//mix`.
+    /// A segment is empty, as in `fx//mix`.
     EmptySegment {
-        /// Posición del segmento vacío, empezando en 0.
+        /// Position of the empty segment, starting at 0.
         position: usize,
     },
-    /// Un segmento tiene un carácter no permitido.
+    /// A segment contains a character that is not allowed.
     InvalidChar {
-        /// Segmento donde está el carácter.
+        /// Segment that contains the character.
         segment: String,
-        /// El carácter no permitido.
+        /// The offending character.
         ch: char,
     },
 }
@@ -46,17 +46,15 @@ pub enum AddressError {
 impl fmt::Display for AddressError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Empty => write!(f, "la dirección está vacía"),
+            Self::Empty => write!(f, "the address is empty"),
             Self::TooFewSegments => {
-                write!(f, "la dirección necesita al menos módulo y parámetro")
+                write!(f, "the address needs at least a module and a parameter")
             }
-            Self::EmptySegment { position } => {
-                write!(f, "el segmento {position} está vacío")
-            }
+            Self::EmptySegment { position } => write!(f, "segment {position} is empty"),
             Self::InvalidChar { segment, ch } => write!(
                 f,
-                "carácter '{ch}' no permitido en el segmento '{segment}' \
-                 (solo a-z, 0-9, '_' y '-')"
+                "character '{ch}' is not allowed in segment '{segment}' \
+                 (only a-z, 0-9, '_' and '-')"
             ),
         }
     }
@@ -69,7 +67,7 @@ fn is_valid_char(ch: char) -> bool {
 }
 
 impl ParamAddress {
-    /// Valida un texto y lo convierte en dirección.
+    /// Validates a piece of text and turns it into an address.
     pub fn parse(text: &str) -> Result<Self, AddressError> {
         if text.is_empty() {
             return Err(AddressError::Empty);
@@ -93,29 +91,29 @@ impl ParamAddress {
         Ok(Self(text.to_owned()))
     }
 
-    /// La dirección como texto.
+    /// The address as text.
     pub fn as_str(&self) -> &str {
         &self.0
     }
 
-    /// Los segmentos de la dirección, en orden.
+    /// The address segments, in order.
     pub fn segments(&self) -> impl Iterator<Item = &str> {
         self.0.split('/')
     }
 
-    /// El módulo dueño del parámetro (primer segmento).
+    /// The module that owns the parameter (first segment).
     pub fn module(&self) -> &str {
         self.segments().next().unwrap_or_default()
     }
 
-    /// El nombre del parámetro (último segmento).
+    /// The parameter name (last segment).
     pub fn param(&self) -> &str {
         self.segments().last().unwrap_or_default()
     }
 
-    /// Indica si esta dirección está dentro del prefijo dado, comparando
-    /// segmentos completos: `fx/guitarra/delay/mix` está dentro de
-    /// `fx/guitarra`, pero no dentro de `fx/guit`.
+    /// Whether this address lies under the given prefix, comparing whole
+    /// segments: `fx/guitar/delay/mix` is under `fx/guitar` but not under
+    /// `fx/guit`.
     pub fn is_within(&self, prefix: &str) -> bool {
         let prefix = prefix.trim_end_matches('/');
         self.0 == prefix || (self.0.starts_with(prefix) && self.0[prefix.len()..].starts_with('/'))
@@ -143,7 +141,7 @@ mod tests {
     #[test]
     fn accepts_examples_from_the_docs() {
         for text in [
-            "fx/guitarra/delay/mix",
+            "fx/guitar/delay/mix",
             "deck/1/play",
             "studio/transport/tempo",
         ] {
@@ -153,7 +151,7 @@ mod tests {
 
     #[test]
     fn exposes_module_and_param() {
-        let address = ParamAddress::parse("fx/guitarra/delay/mix").unwrap();
+        let address = ParamAddress::parse("fx/guitar/delay/mix").unwrap();
         assert_eq!(address.module(), "fx");
         assert_eq!(address.param(), "mix");
         assert_eq!(address.segments().count(), 4);
@@ -179,10 +177,10 @@ mod tests {
 
     #[test]
     fn prefix_matching_respects_segments() {
-        let address = ParamAddress::parse("fx/guitarra/delay/mix").unwrap();
+        let address = ParamAddress::parse("fx/guitar/delay/mix").unwrap();
         assert!(address.is_within("fx"));
-        assert!(address.is_within("fx/guitarra/"));
-        assert!(address.is_within("fx/guitarra/delay/mix"));
+        assert!(address.is_within("fx/guitar/"));
+        assert!(address.is_within("fx/guitar/delay/mix"));
         assert!(!address.is_within("fx/guit"));
         assert!(!address.is_within("deck"));
     }

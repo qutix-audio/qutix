@@ -17,6 +17,14 @@ qutix-studio = { path = "crates/qutix-studio" }
 qutix-ai = { path = "crates/qutix-ai" }
 qutix-deck = { path = "crates/qutix-deck" }
 qutix-control = { path = "crates/qutix-control" }
+qutix-engine = { path = "crates/qutix-engine" }
+
+# Third-party crates
+hound = "3.5"
+
+# Test-only crates
+assert_no_alloc = "1.1"
+proptest = "1"
 
 [workspace.lints.rust]
 missing_docs = "warn"

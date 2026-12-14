@@ -112,7 +112,7 @@ pub trait Processor: Send {
 }
 ```
 
-Un módulo como `fx` puede crear muchos procesadores: uno por cada efecto de cada cadena. Lo que antes era `Gain` pasa a ser un `Processor` que crea el módulo `fx`.
+`save_state` y `load_state` se agregan en la fase 1, cuando exista el modelo de proyecto; la fase 0 no guarda estado. Un módulo como `fx` puede crear muchos procesadores: uno por cada efecto de cada cadena. Lo que antes era `Gain` pasa a ser un `Processor` que crea el módulo `fx`.
 
 ### Contexto de proceso
 
@@ -137,13 +137,13 @@ pub struct ParamChange {
 }
 ```
 
-Los cambios llegan con su posición dentro del bloque, así un procesador puede aplicarlos en la muestra exacta. Para la fase 0 alcanza con aplicarlos al inicio del bloque y suavizar; la posición queda en el contrato para no tener que cambiarlo cuando haga falta precisión (por ejemplo, en el secuenciador del Studio).
+`transport` y `events` se suman al contexto cuando haya quien los use (transporte en la fase 1, eventos con la API en 0.7). Los cambios llegan con su posición dentro del bloque, así un procesador puede aplicarlos en la muestra exacta. Para la fase 0 alcanza con aplicarlos al inicio del bloque y suavizar; la posición queda en el contrato para no tener que cambiarlo cuando haga falta precisión (por ejemplo, en el secuenciador del Studio).
 
 ## Parámetros
 
 ### Direcciones e identificadores
 
-Hacia afuera, cada parámetro tiene su dirección de texto (`fx/guitarra/delay/mix`), como ya está implementado en `ParamAddress`. Hacia adentro del audio, cada parámetro tiene un `ParamId(u32)` asignado al registrarlo. El hilo de control traduce dirección a identificador; el audio solo ve números.
+Hacia afuera, cada parámetro tiene su dirección de texto (`fx/guitarra/delay/mix`), como ya está implementado en `ParamAddress`. Hacia adentro del audio, cada parámetro se identifica con un `ParamId(u32)`: su posición en la lista `params()` de su módulo. El motor sabe a qué procesador va cada cambio, así que un procesador solo ve sus propios identificadores. El hilo de control traduce la dirección a procesador e identificador; el audio solo ve números.
 
 Esto corrige un problema del borrador actual: `set_param(&ParamAddress, f32)` compara texto dentro del hilo de audio.
 
@@ -177,7 +177,7 @@ Los controles físicos y los mappings trabajan con valores normalizados de 0 a 1
 
 ### Suavizado
 
-Un cambio brusco en un parámetro continuo produce un clic audible. Los parámetros continuos se suavizan con una rampa lineal de 20 ms por defecto, configurable por parámetro. `qutix-engine` ofrece un tipo `SmoothedParam` para que cada procesador no reimplemente la rampa. Los parámetros `Toggle` usan un fundido corto en lugar de un corte.
+Un cambio brusco en un parámetro continuo produce un clic audible. Los parámetros continuos se suavizan con una rampa lineal de 20 ms por defecto, configurable por parámetro. `qutix-core` ofrece un tipo `SmoothedParam` (en `qutix_core::dsp`) para que cada procesador no reimplemente la rampa. Los parámetros `Toggle` usan un fundido corto en lugar de un corte.
 
 ## Grafo de audio
 
@@ -296,14 +296,16 @@ sequenceDiagram
 | API | `qutixd` con backend nulo y un cliente de test que recorre todos los pedidos | T6 |
 | Tipos compartidos | Los tipos de TypeScript generados coinciden con los de Rust | 0.7 |
 
-## Cambios al código actual
+## Estado de la implementación
 
-A partir de la tarea 0.2:
-
-1. `qutix-core`: separar `Module` y `Processor`; agregar `ParamId`, `ParamKind`, `Curve`, `ParamChange` y `ProcessContext` nuevo.
-2. `qutix-fx`: `Gain` pasa a ser un procesador creado por el módulo `fx`, con su parámetro suavizado.
-3. Nuevo crate `qutix-engine`: hilo de audio, colas, `SmoothedParam`, grafo y backends (tarea 0.2 en adelante).
-4. `qutix-daemon`: servidor de la API (tarea 0.7).
+| Pieza | Estado |
+| --- | --- |
+| `qutix-core`: `Module`, `Processor`, `ParamId`, `ParamKind`, `Curve`, `ParamChange`, `ProcessContext`, `SmoothedParam` | Hecho |
+| `qutix-fx`: `Gain` como módulo y procesador, con su parámetro suavizado | Hecho |
+| `qutix-engine`: cadena de procesadores sin reservas de memoria y render offline | Hecho |
+| `qutix-engine`: hilo de audio, colas, backend real y backend nulo | Tareas 0.2 y 0.3 |
+| `qutix-engine`: grafo general y cambios de estructura con fundido | Tarea 0.4 y fase 1 |
+| `qutix-daemon`: servidor de la API | Tarea 0.7 |
 
 ## Valores aprobados
 
