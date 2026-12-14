@@ -1,0 +1,56 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  deny:
+    name: Licencias y vulnerabilidades
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  coverage:
+    name: Cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@v2
+      - name: Dependencias de audio (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+      - uses: taiki-e/install-action@cargo-llvm-cov
+      - name: Medir cobertura
+        # Code that only runs against real audio hardware is excluded here and
+        # tested on the Pi (task T9). Keep this list short.
+        run: >-
+          cargo llvm-cov --workspace --lcov --output-path lcov.info
+          --ignore-filename-regex "$(cat .github/coverage-ignore.txt)"
+          --fail-under-lines "$(cat .github/coverage-min.txt)"
+      - name: Resumen en el PR
+        if: always()
+        run: |
+          cargo llvm-cov report --summary-only --ignore-filename-regex "$(cat .github/coverage-ignore.txt)" | tee coverage.txt
+          {
+            echo "### Cobertura de líneas"
+            echo
+            echo "Mínimo exigido: $(cat .github/coverage-min.txt)%"
+            echo
+            echo '```'
+            cat coverage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lcov
+          path: lcov.info

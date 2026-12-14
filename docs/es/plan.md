@@ -12,11 +12,11 @@ Qutix llega a la versión 1.0 en cinco fases. Cada fase cierra con una versión 
 
 **Próximos pasos:**
 
-1. `quality.yml` con `cargo-deny` y cobertura (tarea T5).
-2. Backend de audio real con cpal y backend nulo (tarea 0.2).
-3. Hilo de audio con colas sin bloqueo (tarea 0.3).
+1. Colas sin bloqueo para cambiar parámetros desde otros hilos (tarea 0.3).
+2. Cadena de efectos con bypass y efectos básicos (tareas 0.4 y 0.5).
+3. Bus de eventos y mappings de teclado (tarea 0.6).
 
-Ya están hechos: la protección de `main` (T1), el render offline (T2), los tests de audio de referencia (T3), el detector de reservas de memoria (T4) y la migración de `qutix-core` y `qutix-fx` al contrato de [design/core.md](design/core.md).
+Ya están hechos: la protección de `main` (T1), el render offline (T2), los tests de audio de referencia (T3), el detector de reservas de memoria (T4), el control de licencias y cobertura (T5), el backend de audio real y el nulo (0.2) y la migración de `qutix-core` y `qutix-fx` al contrato de [design/core.md](design/core.md).
 
 ## El plan de un vistazo
 
@@ -70,7 +70,7 @@ El runner de la Pi nunca ejecuta PRs de forks: en un repo público, eso permitir
 
 - `main` protegida: sin push directo, todo entra por PR con `ci.yml` y `quality.yml` en verde.
 - Cada bug arreglado viene con el test que lo reproduce.
-- La cobertura de un PR no puede bajar la de `main`.
+- La cobertura de líneas no puede quedar debajo del mínimo de `.github/coverage-min.txt` (85% al empezar, con 88,4% medido). El mínimo solo sube: cuando la cobertura mejora de forma estable, se sube en el mismo PR.
 - Las referencias de audio solo se regeneran con un comando explícito y el cambio se revisa escuchando el antes y el después.
 
 ### Tareas de la Etapa T
@@ -78,10 +78,10 @@ El runner de la Pi nunca ejecuta PRs de forks: en un repo público, eso permitir
 | # | Tarea | Fase |
 | --- | --- | --- |
 | T1 | CI verde en las tres plataformas y protección de `main` | 0 (hecha) |
-| T2 | Backend de audio falso y offline, para procesar sin placa | 0 (offline hecho; el nulo llega con 0.2) |
+| T2 | Backend de audio falso y offline, para procesar sin placa | 0 (hecha) |
 | T3 | Tests de audio de referencia y comando para regenerarlas | 0 (hecha) |
 | T4 | Detector de reservas de memoria en el hilo de audio | 0 (hecha) |
-| T5 | `quality.yml` con `cargo-deny` y cobertura | 0 |
+| T5 | `quality.yml` con `cargo-deny` y cobertura | 0 (hecha) |
 | T6 | Tests de integración del núcleo por API | 0 |
 | T7 | Tests de UI con Vitest y Playwright | 0 |
 | T8 | `release.yml` para publicar v0.1 | 0 |

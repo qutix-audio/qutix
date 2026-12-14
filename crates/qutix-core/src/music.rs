@@ -107,6 +107,15 @@ mod tests {
     }
 
     #[test]
+    fn values_are_shown_the_usual_way() {
+        assert_eq!(Tempo::default().to_string(), "120.0 BPM");
+        assert_eq!(Tempo::from_bpm(97.5).unwrap().bpm(), 97.5);
+        let waltz = TimeSignature::new(3, 4).unwrap();
+        assert_eq!((waltz.beats(), waltz.unit()), (3, 4));
+        assert_eq!(waltz.to_string(), "3/4");
+    }
+
+    #[test]
     fn time_signature_validation() {
         assert_eq!(TimeSignature::default().to_string(), "4/4");
         assert!(TimeSignature::new(6, 8).is_some());
