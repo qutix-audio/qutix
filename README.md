@@ -43,7 +43,7 @@ docs/en/, docs/es/ Documentation in English and Spanish
 
 ## Build and test
 
-Requirements: stable [Rust](https://rustup.rs) (1.85 or newer).
+Requirements: stable [Rust](https://rustup.rs) (1.85 or newer). On Linux, also the ALSA headers (`sudo apt install libasound2-dev` on Debian, Ubuntu and Raspberry Pi OS).
 
 ```sh
 cargo build
@@ -57,6 +57,17 @@ Before pushing changes:
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 ```
+
+## Try it with your instrument
+
+Plug the instrument into the audio interface and run:
+
+```sh
+cargo run --release -p qutix-daemon -- devices
+cargo run --release -p qutix-daemon -- run --input "<part of the interface name>" --gain-db -6
+```
+
+`run` plays the input through Qutix to the output until you press Enter, and reports any gaps in the audio. `qutixd` without arguments lists every option.
 
 ## Platforms
 

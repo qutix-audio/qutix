@@ -67,3 +67,31 @@ fn chain_process_does_not_allocate() {
     }
     assert!(out_left.iter().all(|s| s.is_finite() && *s > 0.0));
 }
+
+#[test]
+fn duplex_render_does_not_allocate() {
+    use qutix_engine::backend::StreamStats;
+    use qutix_engine::backend::duplex::DuplexCore;
+    use std::sync::Arc;
+
+    let mut chain = Chain::new(AudioConfig {
+        sample_rate: 48_000,
+        max_block_size: 64,
+        channels: 1,
+    });
+    chain.push_processor(Box::new(Scale { factor: 0.5 }));
+    let (mut producer, consumer) = rtrb::RingBuffer::new(1024);
+    let mut core = DuplexCore::new(chain, consumer, Arc::new(StreamStats::default()));
+    let mut output_f32 = vec![0.0f32; 256 * 2];
+    let mut output_i16 = vec![0i16; 100 * 2];
+
+    for _ in 0..50 {
+        for _ in 0..300 {
+            let _ = producer.push(0.25);
+        }
+        assert_no_alloc(|| {
+            core.render(&mut output_f32, 2);
+            core.render(&mut output_i16, 2);
+        });
+    }
+}

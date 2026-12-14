@@ -13,10 +13,13 @@
 //! - [`reference`](mod@reference): compares rendered audio against stored reference files
 //!   (task T3).
 //! - [`signals`]: deterministic test signals.
+//! - [`backend`]: real audio interfaces (cpal) and the null backend (task
+//!   0.2).
 //!
-//! The real-time backend (cpal), the audio thread and the command queues come
-//! in tasks 0.2 and 0.3. See `docs/en/design/core.md`.
+//! Parameter changes from other threads (command queues) come in task 0.3.
+//! See `docs/en/design/core.md`.
 
+pub mod backend;
 pub mod chain;
 pub mod offline;
 pub mod reference;

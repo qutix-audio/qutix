@@ -43,7 +43,7 @@ docs/es/, docs/en/ Documentación en español y en inglés
 
 ## Compilar y probar
 
-Requisitos: [Rust](https://rustup.rs) estable (1.85 o más nuevo).
+Requisitos: [Rust](https://rustup.rs) estable (1.85 o más nuevo). En Linux, además, los encabezados de ALSA (`sudo apt install libasound2-dev` en Debian, Ubuntu y Raspberry Pi OS).
 
 ```sh
 cargo build
@@ -57,6 +57,17 @@ Antes de subir cambios:
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 ```
+
+## Probalo con tu instrumento
+
+Conectá el instrumento a la placa de audio y corré:
+
+```sh
+cargo run --release -p qutix-daemon -- devices
+cargo run --release -p qutix-daemon -- run --input "<parte del nombre de la placa>" --gain-db -6
+```
+
+`run` pasa la entrada por Qutix hacia la salida hasta que apretás Enter, y al final avisa si hubo cortes en el audio. `qutixd` sin argumentos muestra todas las opciones.
 
 ## Plataformas
 

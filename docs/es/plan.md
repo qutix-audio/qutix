@@ -12,11 +12,11 @@ Qutix llega a la versión 1.0 en cinco fases. Cada fase cierra con una versión 
 
 **Próximos pasos:**
 
-1. Backend de audio real con cpal y backend nulo (tarea 0.2).
-2. Hilo de audio con colas sin bloqueo (tarea 0.3).
-3. Cadena de efectos con bypass y efectos básicos (tareas 0.4 y 0.5).
+1. Colas sin bloqueo para cambiar parámetros desde otros hilos (tarea 0.3).
+2. Cadena de efectos con bypass y efectos básicos (tareas 0.4 y 0.5).
+3. Bus de eventos y mappings de teclado (tarea 0.6).
 
-Ya están hechos: la protección de `main` (T1), el render offline (T2), los tests de audio de referencia (T3), el detector de reservas de memoria (T4), el control de licencias y cobertura (T5) y la migración de `qutix-core` y `qutix-fx` al contrato de [design/core.md](design/core.md).
+Ya están hechos: la protección de `main` (T1), el render offline (T2), los tests de audio de referencia (T3), el detector de reservas de memoria (T4), el control de licencias y cobertura (T5), el backend de audio real y el nulo (0.2) y la migración de `qutix-core` y `qutix-fx` al contrato de [design/core.md](design/core.md).
 
 ## El plan de un vistazo
 
@@ -78,7 +78,7 @@ El runner de la Pi nunca ejecuta PRs de forks: en un repo público, eso permitir
 | # | Tarea | Fase |
 | --- | --- | --- |
 | T1 | CI verde en las tres plataformas y protección de `main` | 0 (hecha) |
-| T2 | Backend de audio falso y offline, para procesar sin placa | 0 (offline hecho; el nulo llega con 0.2) |
+| T2 | Backend de audio falso y offline, para procesar sin placa | 0 (hecha) |
 | T3 | Tests de audio de referencia y comando para regenerarlas | 0 (hecha) |
 | T4 | Detector de reservas de memoria en el hilo de audio | 0 (hecha) |
 | T5 | `quality.yml` con `cargo-deny` y cobertura | 0 (hecha) |

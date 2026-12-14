@@ -20,7 +20,9 @@ qutix-control = { path = "crates/qutix-control" }
 qutix-engine = { path = "crates/qutix-engine" }
 
 # Third-party crates
+cpal = "0.18"
 hound = "3.5"
+rtrb = "0.4"
 
 # Test-only crates
 assert_no_alloc = "1.1"

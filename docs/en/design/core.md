@@ -210,6 +210,8 @@ pub trait AudioBackend {
 | Offline | Processes an input WAV and writes an output WAV, without an interface and without real time. Deterministic: same input, same output | T2, T3 |
 | Null | Generates silence at real-time pace, to test the API without an interface | T6 |
 
+In the implementation, input and output are two cpal streams joined by a non-blocking ring buffer: the input pushes the instrument channel and the output runs the chain. The ring starts with some silence (256 samples by default, 5.3 ms at 48 kHz) so the output does not run dry; that margin is part of the latency and can be tuned. There is no sample rate conversion yet: input and output must be able to run at the same rate.
+
 Default configuration: 48 kHz. Block size of 128 samples on the PC and a target of 64 on the Pi, to be confirmed with the latency measurement (T9). At 48 kHz, a 64-sample block lasts 1.33 ms.
 
 ## Core API
@@ -303,7 +305,8 @@ sequenceDiagram
 | `qutix-core`: `Module`, `Processor`, `ParamId`, `ParamKind`, `Curve`, `ParamChange`, `ProcessContext`, `SmoothedParam` | Done |
 | `qutix-fx`: `Gain` as module and processor, with its smoothed parameter | Done |
 | `qutix-engine`: allocation-free processor chain and offline rendering | Done |
-| `qutix-engine`: audio thread, queues, real backend and null backend | Tasks 0.2 and 0.3 |
+| `qutix-engine`: real backend with cpal (input and output joined by a non-blocking ring buffer) and null backend | Done (task 0.2) |
+| `qutix-engine`: command queues to change parameters from other threads | Task 0.3 |
 | `qutix-engine`: general graph and structural changes with crossfade | Task 0.4 and phase 1 |
 | `qutix-daemon`: API server | Task 0.7 |
 
