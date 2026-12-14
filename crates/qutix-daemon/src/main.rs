@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! `qutixd`: el núcleo headless de Qutix.
+//! `qutixd`: the headless Qutix core.
 //!
-//! Corre el motor de audio y expone la API que usan la interfaz, los controles
-//! y el servicio GPIO. Por ahora solo lista los módulos disponibles.
+//! Runs the audio engine and exposes the API used by the interface, the
+//! controls and the GPIO service. For now it only lists the available modules.
 
 use qutix_core::ModuleInfo;
 
@@ -17,7 +17,7 @@ const MODULES: [ModuleInfo; 4] = [
 fn main() {
     println!("qutixd {}", env!("CARGO_PKG_VERSION"));
     println!();
-    println!("Módulos disponibles:");
+    println!("Available modules:");
     for module in MODULES {
         println!(
             "  {:<8} {:<12} {}",
@@ -25,7 +25,7 @@ fn main() {
         );
     }
     println!();
-    println!("Esqueleto: todavía no procesa audio. Ver docs/es/vision.md");
+    println!("Skeleton: it does not process audio yet. See docs/en/vision.md");
 }
 
 #[cfg(test)]

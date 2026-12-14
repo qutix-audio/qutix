@@ -29,7 +29,8 @@ The full design is in [docs/en/vision.md](docs/en/vision.md); the implementation
 
 ```
 crates/
-  qutix-core/      Shared types and contracts (addresses, module, tempo)
+  qutix-core/      Shared types and contracts (addresses, parameters, module, tempo)
+  qutix-engine/    Audio engine, processor chain and offline rendering
   qutix-fx/        Live effects
   qutix-studio/    Music production
   qutix-ai/        Voice to MIDI clips

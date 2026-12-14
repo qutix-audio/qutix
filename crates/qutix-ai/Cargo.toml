@@ -1,6 +1,6 @@
 [package]
 name = "qutix-ai"
-description = "Qutix: transcripción de voz a clips MIDI"
+description = "Qutix: voice transcription to MIDI clips"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

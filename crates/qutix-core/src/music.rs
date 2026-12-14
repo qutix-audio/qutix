@@ -1,37 +1,37 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Conceptos musicales básicos compartidos por todos los módulos.
+//! Basic musical concepts shared by every module.
 
 use std::fmt;
 
-/// Tempo en pulsos por minuto (BPM): la velocidad de un tema.
+/// Tempo in beats per minute (BPM): the speed of a piece.
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct Tempo(f64);
 
 impl Tempo {
-    /// Tempo mínimo aceptado.
+    /// Lowest accepted tempo.
     pub const MIN_BPM: f64 = 20.0;
-    /// Tempo máximo aceptado.
+    /// Highest accepted tempo.
     pub const MAX_BPM: f64 = 999.0;
 
-    /// Crea un tempo si está dentro del rango aceptado.
+    /// Creates a tempo if it is within the accepted range.
     pub fn from_bpm(bpm: f64) -> Option<Self> {
         (Self::MIN_BPM..=Self::MAX_BPM)
             .contains(&bpm)
             .then_some(Self(bpm))
     }
 
-    /// Pulsos por minuto.
+    /// Beats per minute.
     pub fn bpm(self) -> f64 {
         self.0
     }
 
-    /// Duración de un pulso en segundos.
+    /// Length of one beat in seconds.
     pub fn beat_seconds(self) -> f64 {
         60.0 / self.0
     }
 
-    /// Duración de un pulso en muestras, para una frecuencia de muestreo dada.
+    /// Length of one beat in samples, for a given sample rate.
     pub fn beat_samples(self, sample_rate: u32) -> f64 {
         self.beat_seconds() * f64::from(sample_rate)
     }
@@ -49,9 +49,9 @@ impl fmt::Display for Tempo {
     }
 }
 
-/// Compás: cuántos pulsos tiene cada grupo y qué figura vale un pulso.
+/// Time signature: how many beats each bar has and which note value is one beat.
 ///
-/// En 4/4 hay 4 pulsos por compás y cada pulso es una negra.
+/// In 4/4 there are 4 beats per bar and each beat is a quarter note.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct TimeSignature {
     beats: u8,
@@ -59,18 +59,18 @@ pub struct TimeSignature {
 }
 
 impl TimeSignature {
-    /// Crea un compás. La figura (`unit`) tiene que ser 1, 2, 4, 8, 16 o 32.
+    /// Creates a time signature. The note value (`unit`) must be 1, 2, 4, 8, 16 or 32.
     pub fn new(beats: u8, unit: u8) -> Option<Self> {
         let valid_unit = unit.is_power_of_two() && unit <= 32;
         (beats > 0 && valid_unit).then_some(Self { beats, unit })
     }
 
-    /// Pulsos por compás (el número de arriba).
+    /// Beats per bar (the top number).
     pub fn beats(self) -> u8 {
         self.beats
     }
 
-    /// Figura que vale un pulso (el número de abajo).
+    /// Note value of one beat (the bottom number).
     pub fn unit(self) -> u8 {
         self.unit
     }

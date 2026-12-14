@@ -2,19 +2,19 @@
 
 //! # qutix-ai
 //!
-//! Convierte la voz en clips MIDI editables, siempre fuera del hilo de audio:
+//! Turns the voice into editable MIDI clips, always off the audio thread:
 //!
-//! - Beatbox a batería, con calibración personal.
-//! - Tarareo a melodía.
-//! - Voz a instrumento con curvas de expresión por nota (salida MPE).
+//! - Beatbox to drums, with personal calibration.
+//! - Humming to melody.
+//! - Voice to instrument with per-note expression curves (MPE output).
 //!
-//! **Estado:** esqueleto. Se implementa en la fase 2.
+//! **Status:** skeleton. Implemented in phase 2.
 
 use qutix_core::ModuleInfo;
 
-/// Descripción del módulo de IA.
+/// Description of the AI module.
 pub const INFO: ModuleInfo = ModuleInfo {
     id: "ai",
-    name: "IA",
-    description: "Transcripción de voz y beatbox a clips MIDI",
+    name: "AI",
+    description: "Voice and beatbox transcription to MIDI clips",
 };

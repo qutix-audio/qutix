@@ -29,7 +29,8 @@ El diseño completo está en [docs/es/vision.md](docs/es/vision.md); el plan de 
 
 ```
 crates/
-  qutix-core/      Tipos y contratos compartidos (direcciones, módulo, tempo)
+  qutix-core/      Tipos y contratos compartidos (direcciones, parámetros, módulo, tempo)
+  qutix-engine/    Motor de audio, cadena de procesadores y render offline
   qutix-fx/        Efectos en vivo
   qutix-studio/    Producción musical
   qutix-ai/        Voz a clips MIDI

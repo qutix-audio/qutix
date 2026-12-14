@@ -2,34 +2,34 @@
 
 //! # qutix-control
 //!
-//! Sistema de control de Qutix: el bus de eventos y los mappings en tres capas.
+//! The Qutix control system: the event bus and three-layer mappings.
 //!
-//! 1. **Perfil de dispositivo** (TOML): describe los controles físicos de un
-//!    modelo y los mensajes MIDI o HID que mandan.
-//! 2. **Mapping** (TOML): conecta controles con direcciones de parámetros, con
-//!    capas de shift, curvas y soft takeover.
-//! 3. **Script** (TypeScript o JavaScript sobre QuickJS): solo para lo que el
-//!    mapping declarativo no resuelve.
+//! 1. **Device profile** (TOML): describes a model's physical controls and the
+//!    MIDI or HID messages they send.
+//! 2. **Mapping** (TOML): connects controls to parameter addresses, with shift
+//!    layers, curves and soft takeover.
+//! 3. **Script** (TypeScript or JavaScript on QuickJS): only for what the
+//!    declarative mapping cannot express.
 //!
-//! Teclado, controladoras MIDI y HID, GPIO y red son fuentes de control que
-//! pasan por el mismo bus.
+//! Keyboard, MIDI and HID controllers, GPIO and network are control sources
+//! that go through the same bus.
 //!
-//! **Estado:** esqueleto. El bus y los mappings de teclado y GPIO se
-//! implementan en la fase 0.
+//! **Status:** skeleton. The bus and keyboard and GPIO mappings are
+//! implemented in phase 0.
 
-/// Tipos de fuente de control previstos.
+/// Planned kinds of control source.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SourceKind {
-    /// Teclado de la computadora.
+    /// Computer keyboard.
     Keyboard,
-    /// Controladora MIDI.
+    /// MIDI controller.
     Midi,
-    /// Controladora HID.
+    /// HID controller.
     Hid,
-    /// Controles caseros conectados a los GPIO de la Raspberry Pi.
+    /// Homemade controls wired to the Raspberry Pi's GPIO.
     Gpio,
-    /// Control remoto por red (OSC o WebSocket).
+    /// Remote control over the network (OSC or WebSocket).
     Network,
-    /// Script de un mapping.
+    /// A mapping script.
     Script,
 }

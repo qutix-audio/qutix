@@ -1,6 +1,6 @@
 [package]
 name = "qutix-control"
-description = "Qutix: bus de eventos, perfiles de dispositivo y mappings"
+description = "Qutix: event bus, device profiles and mappings"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

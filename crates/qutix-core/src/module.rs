@@ -1,94 +1,91 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Contrato de módulo.
+//! The module contract, split in two so the compiler keeps non-real-time code
+//! off the audio thread:
 //!
-//! **Borrador.** Este contrato se define en detalle en el documento de diseño
-//! de la fase 0 (`docs/`). Lo que está acá alcanza para compilar el esqueleto y
-//! probar la idea, y va a cambiar.
+//! - [`Module`] is the control side. It lives on the control thread, describes
+//!   the module and its parameters, and may allocate memory.
+//! - [`Processor`] is the audio side. [`Module::create_processor`] builds it
+//!   with all the memory it will ever need, and from then on it runs on the
+//!   audio thread.
 //!
-//! # Reglas del hilo de audio
+//! # Audio thread rules
 //!
-//! [`Module::process`] y [`Module::set_param`] corren en el hilo de audio de
-//! tiempo real. Ahí no se puede:
+//! [`Processor::process`] and [`Processor::reset`] run on the real-time audio
+//! thread. There they must not:
 //!
-//! - reservar ni liberar memoria (nada de `Vec::push`, `Box::new`, `String`);
-//! - tomar locks ni esperar a otro hilo;
-//! - leer o escribir disco, red o consola.
+//! - allocate or free memory (no `Vec::push`, `Box::new`, `String`);
+//! - take locks or wait for another thread;
+//! - do I/O (disk, network, console);
+//! - panic.
 //!
-//! Todo eso va en [`Module::prepare`] o en otros hilos.
+//! The tests check the first rule with `assert_no_alloc`.
 
-use crate::address::ParamAddress;
+use crate::param::{ParamChange, ParamSpec};
 
-/// Descripción fija de un módulo.
+/// Fixed description of a module.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ModuleInfo {
-    /// Identificador corto; es el primer segmento de sus direcciones.
+    /// Short identifier; the first segment of its addresses.
     pub id: &'static str,
-    /// Nombre visible en la interfaz.
+    /// Name shown in the interface.
     pub name: &'static str,
-    /// Descripción de una línea.
+    /// One-line description.
     pub description: &'static str,
 }
 
-/// Configuración de audio con la que el núcleo prepara a los módulos.
+/// Audio configuration processors are created for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AudioConfig {
-    /// Frecuencia de muestreo en Hz, por ejemplo 48000.
+    /// Sample rate in Hz, for example 48000.
     pub sample_rate: u32,
-    /// Máximo de muestras por bloque que puede llegar a [`Module::process`].
+    /// Largest number of frames a single [`Processor::process`] call receives.
     pub max_block_size: usize,
+    /// Number of audio channels processed.
+    pub channels: usize,
 }
 
-/// Un parámetro que el módulo expone al resto de Qutix.
-#[derive(Debug, Clone, PartialEq)]
-pub struct ParamSpec {
-    /// Dirección pública del parámetro.
-    pub address: ParamAddress,
-    /// Nombre visible en la interfaz.
-    pub name: String,
-    /// Valor mínimo.
-    pub min: f32,
-    /// Valor máximo.
-    pub max: f32,
-    /// Valor inicial.
-    pub default: f32,
-    /// Unidad para mostrar, por ejemplo `dB` o `ms`.
-    pub unit: Option<String>,
-}
-
-impl ParamSpec {
-    /// Ajusta un valor al rango del parámetro.
-    pub fn clamp(&self, value: f32) -> f32 {
-        value.clamp(self.min, self.max)
+impl Default for AudioConfig {
+    fn default() -> Self {
+        Self {
+            sample_rate: 48_000,
+            max_block_size: 128,
+            channels: 1,
+        }
     }
 }
 
-/// Lo que recibe un módulo en cada bloque de audio.
+/// What a processor receives for each block of audio.
 pub struct ProcessContext<'a, 'b> {
-    /// Canales de entrada, cada uno con `frames` muestras.
+    /// Input channels, each with at least `frames` samples.
     pub inputs: &'a [&'b [f32]],
-    /// Canales de salida, cada uno con `frames` muestras.
+    /// Output channels, each with at least `frames` samples.
     pub outputs: &'a mut [&'b mut [f32]],
-    /// Cantidad de muestras por canal en este bloque.
+    /// Number of samples per channel in this block.
     pub frames: usize,
+    /// Parameter changes for this block, sorted by `offset`.
+    pub param_changes: &'a [ParamChange],
 }
 
-/// El contrato que implementa cada módulo de Qutix.
+/// Control side of a module.
 pub trait Module: Send {
-    /// Descripción fija del módulo.
+    /// Fixed description of the module.
     fn info(&self) -> ModuleInfo;
 
-    /// Parámetros que expone el módulo.
-    fn params(&self) -> Vec<ParamSpec>;
+    /// Parameters the module exposes. A parameter's position in this list is
+    /// its [`ParamId`](crate::ParamId).
+    fn params(&self) -> &[ParamSpec];
 
-    /// Se llama antes de procesar y cada vez que cambia la configuración de
-    /// audio. Es el lugar para reservar memoria.
-    fn prepare(&mut self, config: &AudioConfig);
+    /// Builds a processor ready for the audio thread. All its memory is
+    /// allocated here.
+    fn create_processor(&self, config: &AudioConfig) -> Box<dyn Processor>;
+}
 
-    /// Cambia un parámetro. Devuelve `false` si la dirección no es de este
-    /// módulo. Corre en el hilo de audio.
-    fn set_param(&mut self, address: &ParamAddress, value: f32) -> bool;
-
-    /// Procesa un bloque de audio. Corre en el hilo de audio.
+/// Audio side of a module. Runs on the audio thread and never allocates.
+pub trait Processor: Send {
+    /// Processes one block of audio.
     fn process(&mut self, ctx: &mut ProcessContext<'_, '_>);
+
+    /// Returns to the initial state, for example by clearing a delay's tail.
+    fn reset(&mut self);
 }

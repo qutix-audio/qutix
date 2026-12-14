@@ -1,0 +1,19 @@
+[package]
+name = "qutix-engine"
+description = "Qutix: audio engine, processor chain and offline rendering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+qutix-core.workspace = true
+hound.workspace = true
+
+[dev-dependencies]
+assert_no_alloc.workspace = true
+
+[lints]
+workspace = true

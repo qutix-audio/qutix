@@ -1,6 +1,6 @@
 [package]
 name = "qutix-studio"
-description = "Qutix: producción musical con pistas y clips"
+description = "Qutix: music production with tracks and clips"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

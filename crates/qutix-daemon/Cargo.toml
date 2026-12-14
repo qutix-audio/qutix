@@ -1,6 +1,6 @@
 [package]
 name = "qutix-daemon"
-description = "Qutix: núcleo headless (binario qutixd)"
+description = "Qutix: headless core (qutixd binary)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
