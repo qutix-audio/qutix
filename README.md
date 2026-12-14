@@ -1,46 +1,48 @@
 # Qutix
 
-Estación de audio open source para Raspberry Pi 5: efectos en vivo para instrumentos, producción musical, interfaz de DJ de hasta 4 decks y transcripción de voz a notas con IA, en un solo programa modular.
+**English** | [Español](README.es.md)
 
-> **Estado:** desarrollo temprano. El repositorio tiene el esqueleto del proyecto; la fase 0 (efectos de guitarra en vivo) está por empezar.
+Open source audio workstation for the Raspberry Pi 5: live effects for instruments, music production, a DJ interface with up to 4 decks and AI voice-to-notes transcription, in a single modular program.
 
-## Qué va a hacer
+> **Status:** early development. The repository holds the project skeleton; phase 0 (live guitar effects) is about to start.
 
-| Módulo | Qué hace | Fase |
+## What it will do
+
+| Module | What it does | Phase |
 | --- | --- | --- |
-| **FX en vivo** | Cadenas de efectos en tiempo real para guitarra u otros instrumentos. Funciona como pedalera o dentro del Studio | 0 |
-| **Studio** | Producción con pistas y clips: grabás limpio, cambiás los efectos después, editás sin destruir | 1 |
-| **IA** | Beatbox a batería, tarareo a melodía y voz a instrumento con expresión, todo como clips MIDI editables | 2 |
-| **Decks DJ** | Hasta 4 decks sincronizados, con soporte de controladoras MIDI y HID | 3 |
+| **Live FX** | Real-time effect chains for guitar or other instruments. Works as a pedalboard or inside the Studio | 0 |
+| **Studio** | Production with tracks and clips: record clean, change the effects later, edit non-destructively | 1 |
+| **AI** | Beatbox to drums, humming to melody and voice to instrument with expression, all as editable MIDI clips | 2 |
+| **DJ decks** | Up to 4 synced decks, with support for MIDI and HID controllers | 3 |
 
-Cada módulo funciona por separado, y todos se combinan: grabás un riff, tarareás la batería, la IA la convierte en un patrón editable y después mezclás el tema en un deck.
+Each module works on its own, and they all combine: record a riff, hum the drums, let the AI turn them into an editable pattern, then mix the track on a deck.
 
-Todo es configurable: cada parámetro tiene una dirección (por ejemplo `fx/guitarra/delay/mix`) que se puede controlar desde el teclado, una controladora, un script o un potenciómetro casero conectado a los GPIO de la Pi.
+Everything is configurable: every parameter has an address (for example `fx/guitarra/delay/mix`) that can be controlled from the keyboard, a controller, a script or a homemade potentiometer wired to the Pi's GPIO.
 
-## Arquitectura en una línea
+## Architecture in one line
 
-Un núcleo headless en Rust (`qutixd`) corre el audio y expone una API; la interfaz (Tauri + TypeScript), los controles y el servicio GPIO son clientes. Los módulos nunca se hablan directo: comparten clips, un reloj, un grafo de audio y un bus de eventos definidos en `qutix-core`.
+A headless Rust core (`qutixd`) runs the audio and exposes an API; the interface (Tauri + TypeScript), the controls and the GPIO service are clients. Modules never talk to each other directly: they share clips, a clock, an audio graph and an event bus defined in `qutix-core`.
 
-El diseño completo está en [docs/vision-y-arquitectura.md](docs/vision-y-arquitectura.md).
+The full design is in [docs/en/vision.md](docs/en/vision.md); the implementation plan, in [docs/en/plan.md](docs/en/plan.md).
 
-## Estructura del repositorio
+## Repository layout
 
 ```
 crates/
-  qutix-core/      Tipos y contratos compartidos (direcciones, módulo, tempo)
-  qutix-fx/        Efectos en vivo
-  qutix-studio/    Producción musical
-  qutix-ai/        Voz a clips MIDI
-  qutix-deck/      Decks de DJ
-  qutix-control/   Bus de eventos, perfiles de dispositivo y mappings
-  qutix-daemon/    Binario qutixd: el núcleo headless
-ui/                Interfaz Tauri (se crea en la fase 0)
-docs/              Documentación de diseño
+  qutix-core/      Shared types and contracts (addresses, module, tempo)
+  qutix-fx/        Live effects
+  qutix-studio/    Music production
+  qutix-ai/        Voice to MIDI clips
+  qutix-deck/      DJ decks
+  qutix-control/   Event bus, device profiles and mappings
+  qutix-daemon/    The qutixd binary: the headless core
+ui/                Tauri interface (created in phase 0)
+docs/en/, docs/es/ Documentation in English and Spanish
 ```
 
-## Compilar y probar
+## Build and test
 
-Requisitos: [Rust](https://rustup.rs) estable (1.85 o más nuevo).
+Requirements: stable [Rust](https://rustup.rs) (1.85 or newer).
 
 ```sh
 cargo build
@@ -48,24 +50,24 @@ cargo test --workspace
 cargo run -p qutix-daemon
 ```
 
-Antes de subir cambios:
+Before pushing changes:
 
 ```sh
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-## Plataformas
+## Platforms
 
-- **Objetivo:** Raspberry Pi 5 con Raspberry Pi OS de 64 bits.
-- **Desarrollo:** Windows, Linux o macOS. La integración continua compila y prueba en Linux x86_64, Linux ARM64 y Windows.
+- **Target:** Raspberry Pi 5 with 64-bit Raspberry Pi OS.
+- **Development:** Windows, Linux or macOS. Continuous integration builds and tests on Linux x86_64, Linux ARM64 and Windows.
 
-Las instrucciones para compilar e instalar en la Pi se agregan durante la fase 0.
+Instructions to build and install on the Pi are added during phase 0.
 
-## Nombre
+## Name
 
-"Qu" por quad, las cuatro funciones, más "tix". Qutix no usa el framework Qt.
+"Qu" for quad, the four functions, plus "tix". Qutix does not use the Qt framework.
 
-## Licencia
+## License
 
-[GPL-3.0-or-later](LICENSE). Podés usar, estudiar, modificar y redistribuir Qutix; las versiones modificadas que distribuyas tienen que seguir siendo abiertas bajo la misma licencia.
+[GPL-3.0-or-later](LICENSE). You can use, study, modify and redistribute Qutix; modified versions you distribute must remain open under the same license.

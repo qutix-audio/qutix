@@ -25,7 +25,7 @@ fn main() {
         );
     }
     println!();
-    println!("Esqueleto: todavía no procesa audio. Ver docs/vision-y-arquitectura.md");
+    println!("Esqueleto: todavía no procesa audio. Ver docs/es/vision.md");
 }
 
 #[cfg(test)]

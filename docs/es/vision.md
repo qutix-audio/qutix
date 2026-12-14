@@ -1,6 +1,8 @@
 # Qutix: visión y arquitectura
 
-Última actualización: 2026-12-06
+[English](../en/vision.md) | **Español**
+
+Última actualización: 2026-12-14
 
 ## Visión y objetivos
 
@@ -163,6 +165,7 @@ El stack es Rust para el núcleo y Tauri con TypeScript para la interfaz, bajo G
 | Expresión en IA | Notas con curvas de expresión, salida MPE | Solo notas MIDI planas; transferencia de timbre audio a audio | Flexibilidad para cambiar de instrumento conservando la intención; la transferencia de timbre es demasiado pesada para 4 GB |
 | Licencia | GPL-3.0-or-later | MIT; Apache 2.0 | Las versiones derivadas deben seguir abiertas; compatible con reutilizar mappings de Mixxx |
 | Repositorio | Organización `qutix-audio` en GitHub; repo principal `qutix-audio/qutix` | Repos en la cuenta personal | Identidad propia del proyecto; lugar para repos de la comunidad |
+| Idiomas | Documentación en español e inglés desde el inicio; código y comentarios en inglés | Solo español hasta una fase posterior | Alcance del proyecto open source desde el primer día |
 
 **Consecuencia a tener en cuenta:** con GPL, cambiar la licencia en el futuro requiere el permiso de cada persona que haya contribuido código.
 
@@ -208,7 +211,7 @@ Qutix se construye en cinco fases sin fechas fijas; cada una se cierra cuando su
 | 3. DJ | 2 decks y luego 4, análisis de BPM y tonalidad, sync, cue y loops, temas del Studio, controladoras MIDI, importador de Mixxx | Mezclo un tema propio con otros usando una controladora |
 | 4. Extras | Plugins de la comunidad, hardware casero, interfaz táctil o web, más instrumentos, mappings HID | Sin cierre: crece con la comunidad |
 
-La fase 0 empieza por los efectos de guitarra porque usa el hardware disponible y valida a la vez la latencia, la arquitectura y el sistema de control. El DJ queda para la fase 3, cuando el motor, los clips y los mappings ya existen.
+La fase 0 empieza por los efectos de guitarra porque usa el hardware disponible y valida a la vez la latencia, la arquitectura y el sistema de control. El DJ queda para la fase 3, cuando el motor, los clips y los mappings ya existen. El plan detallado está en [plan.md](plan.md).
 
 ## Glosario
 
@@ -253,8 +256,8 @@ El mayor riesgo es el alcance: son cuatro productos en uno, y se controla termin
 
 **Próximos pasos:**
 
-- [ ] Crear el repo `qutix-audio/qutix` con el workspace de Cargo, la licencia y este documento como base del README y de `docs/`.
+- [x] Crear el repo `qutix-audio/qutix` con el workspace de Cargo, la licencia y este documento como base del README y de `docs/`.
 - [ ] Verificar si la entrada de la placa de audio es de instrumento (Hi-Z) y medir su latencia en la Pi.
-- [ ] Diseñar el contrato de módulo y el formato de direcciones de parámetros (primer documento de diseño en `docs/`).
+- [x] Diseñar el contrato de módulo y el formato de direcciones de parámetros (primer documento de diseño en `docs/es/design/core.md`).
 - [ ] Elegir las librerías base de audio, MIDI y comunicación entre procesos con pruebas de concepto chicas.
 - [ ] Arrancar la fase 0.
