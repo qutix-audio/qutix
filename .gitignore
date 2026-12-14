@@ -1,0 +1,22 @@
+# Rust
+/target/
+
+# Interfaz (Tauri + Node)
+node_modules/
+ui/dist/
+ui/src-tauri/target/
+ui/src-tauri/gen/
+
+# Editores y sistema
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Audio de prueba local
+*.wav
+*.flac
+*.mp3
+!tests/fixtures/**

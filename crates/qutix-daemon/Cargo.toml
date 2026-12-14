@@ -1,0 +1,24 @@
+[package]
+name = "qutix-daemon"
+description = "Qutix: núcleo headless (binario qutixd)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "qutixd"
+path = "src/main.rs"
+
+[dependencies]
+qutix-core.workspace = true
+qutix-fx.workspace = true
+qutix-studio.workspace = true
+qutix-ai.workspace = true
+qutix-deck.workspace = true
+qutix-control.workspace = true
+
+[lints]
+workspace = true
