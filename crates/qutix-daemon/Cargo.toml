@@ -19,6 +19,7 @@ qutix-studio.workspace = true
 qutix-ai.workspace = true
 qutix-deck.workspace = true
 qutix-control.workspace = true
+qutix-engine.workspace = true
 
 [lints]
 workspace = true

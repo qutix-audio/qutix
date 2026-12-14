@@ -12,11 +12,11 @@ Qutix reaches version 1.0 in five phases. Each phase closes with a published ver
 
 **Next steps:**
 
-1. Real audio backend with cpal and null backend (task 0.2).
-2. Audio thread with non-blocking queues (task 0.3).
-3. Effect chain with bypass and basic effects (tasks 0.4 and 0.5).
+1. Non-blocking queues to change parameters from other threads (task 0.3).
+2. Effect chain with bypass and basic effects (tasks 0.4 and 0.5).
+3. Event bus and keyboard mappings (task 0.6).
 
-Already done: protection for `main` (T1), offline rendering (T2), reference audio tests (T3), the allocation detector (T4), the license and coverage checks (T5) and the migration of `qutix-core` and `qutix-fx` to the contract in [design/core.md](design/core.md).
+Already done: protection for `main` (T1), offline rendering (T2), reference audio tests (T3), the allocation detector (T4), the license and coverage checks (T5), the real and null audio backends (0.2) and the migration of `qutix-core` and `qutix-fx` to the contract in [design/core.md](design/core.md).
 
 ## The plan at a glance
 
@@ -78,7 +78,7 @@ The Pi runner never runs PRs from forks: on a public repo, that would let someon
 | # | Task | Phase |
 | --- | --- | --- |
 | T1 | Green CI on the three platforms and protection for `main` | 0 (done) |
-| T2 | Fake and offline audio backend, to process without an audio interface | 0 (offline done; null comes with 0.2) |
+| T2 | Fake and offline audio backend, to process without an audio interface | 0 (done) |
 | T3 | Reference audio tests and a command to regenerate them | 0 (done) |
 | T4 | Allocation detector on the audio thread | 0 (done) |
 | T5 | `quality.yml` with `cargo-deny` and coverage | 0 (done) |

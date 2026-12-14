@@ -25,13 +25,21 @@ jobs:
         with:
           components: llvm-tools-preview
       - uses: Swatinem/rust-cache@v2
+      - name: Dependencias de audio (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
       - uses: taiki-e/install-action@cargo-llvm-cov
       - name: Medir cobertura
-        run: cargo llvm-cov --workspace --lcov --output-path lcov.info --fail-under-lines "$(cat .github/coverage-min.txt)"
+        # Code that only runs against real audio hardware is excluded here and
+        # tested on the Pi (task T9). Keep this list short.
+        run: >-
+          cargo llvm-cov --workspace --lcov --output-path lcov.info
+          --ignore-filename-regex "$(cat .github/coverage-ignore.txt)"
+          --fail-under-lines "$(cat .github/coverage-min.txt)"
       - name: Resumen en el PR
         if: always()
         run: |
-          cargo llvm-cov report --summary-only | tee coverage.txt
+          cargo llvm-cov report --summary-only --ignore-filename-regex "$(cat .github/coverage-ignore.txt)" | tee coverage.txt
           {
             echo "### Cobertura de líneas"
             echo

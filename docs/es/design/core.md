@@ -210,6 +210,8 @@ pub trait AudioBackend {
 | Offline | Procesa un WAV de entrada y escribe un WAV de salida, sin placa y sin tiempo real. Determinista: misma entrada, misma salida | T2, T3 |
 | Nulo | Genera silencio a ritmo de tiempo real, para probar la API sin placa | T6 |
 
+En la implementación, la entrada y la salida son dos streams de cpal unidos por un buffer circular sin bloqueo: la entrada empuja el canal del instrumento y la salida corre la cadena. El buffer arranca con algo de silencio (256 muestras por defecto, 5,3 ms a 48 kHz) para que la salida no se quede sin datos; ese margen es parte de la latencia y se puede ajustar. Por ahora no hay conversión de frecuencia de muestreo: entrada y salida tienen que poder funcionar a la misma.
+
 Configuración por defecto: 48 kHz. Tamaño de bloque de 128 muestras en la PC y objetivo de 64 en la Pi, a confirmar con la medición de latencia (T9). A 48 kHz, un bloque de 64 muestras dura 1,33 ms.
 
 ## API del núcleo
@@ -303,7 +305,8 @@ sequenceDiagram
 | `qutix-core`: `Module`, `Processor`, `ParamId`, `ParamKind`, `Curve`, `ParamChange`, `ProcessContext`, `SmoothedParam` | Hecho |
 | `qutix-fx`: `Gain` como módulo y procesador, con su parámetro suavizado | Hecho |
 | `qutix-engine`: cadena de procesadores sin reservas de memoria y render offline | Hecho |
-| `qutix-engine`: hilo de audio, colas, backend real y backend nulo | Tareas 0.2 y 0.3 |
+| `qutix-engine`: backend real con cpal (entrada y salida unidas por un buffer circular sin bloqueo) y backend nulo | Hecho (tarea 0.2) |
+| `qutix-engine`: colas de comandos para cambiar parámetros desde otros hilos | Tarea 0.3 |
 | `qutix-engine`: grafo general y cambios de estructura con fundido | Tarea 0.4 y fase 1 |
 | `qutix-daemon`: servidor de la API | Tarea 0.7 |
 
